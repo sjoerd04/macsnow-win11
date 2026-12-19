@@ -15,7 +15,10 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --upgrade pip PyQt6 pyinstaller
       - run: python -m PyInstaller --onefile --noconsole --name MacSnowWin11 macsnow_win11.py
+      - run: python -m PyInstaller --onefile --noconsole --name MacSnowWin11-Lite macsnow_win11_lite.py
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
-          files: dist/MacSnowWin11.exe
+          files: |
+            dist/MacSnowWin11.exe
+            dist/MacSnowWin11-Lite.exe
