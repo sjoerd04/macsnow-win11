@@ -13,10 +13,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install --upgrade pip PyQt6 pyinstaller
-      - run: python -m PyInstaller --onefile --noconsole --name MacSnowWin11 macsnow_win11.py
-      - run: python -m PyInstaller --onefile --noconsole --name MacSnowWin11-Lite macsnow_win11_lite.py
-      - run: python -m PyInstaller --onefile --noconsole --name MacSnow-Mama macsnow_mama.py
+      - run: python -m pip install --upgrade pip PyQt6 pyinstaller pillow
+      - name: Convert PNG to ICO
+        run: python -c "from PIL import Image; img = Image.open('icon.png'); img.save('icon.ico', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
+      - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnowWin11 macsnow_win11.py
+      - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnowWin11-Lite macsnow_win11_lite.py
+      - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnow-Mama macsnow_mama.py
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.0
