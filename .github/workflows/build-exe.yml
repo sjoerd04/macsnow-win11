@@ -15,7 +15,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install --upgrade pip PyQt6 pyinstaller pillow
       - name: Generate Snow Cloud Icon
-        run: python -c "import math; from PIL import Image, ImageDraw; img = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); d = ImageDraw.Draw(img); d.rounded_rectangle([24, 24, 232, 232], radius=52, fill=(28, 36, 54, 255)); d.ellipse([54, 72, 118, 136], fill=(255, 255, 255, 255)); d.ellipse([92, 48, 174, 130], fill=(255, 255, 255, 255)); d.ellipse([146, 76, 206, 136], fill=(255, 255, 255, 255)); d.rectangle([82, 96, 178, 136], fill=(255, 255, 255, 255)); [d.line([(cx - math.cos(math.radians(a))*16, cy - math.sin(math.radians(a))*16), (cx + math.cos(math.radians(a))*16, cy + math.sin(math.radians(a))*16)], fill=(140, 215, 255, 255), width=5) for cx, cy in ((84, 166), (128, 192), (172, 166)) for a in (0, 60, 120)]; img.save('icon.ico', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
+        run: python -c "import math; from PIL import Image, ImageDraw; img = Image.new('RGBA', (256, 256), (0, 0, 0, 0)); d = ImageDraw.Draw(img); d.rounded_rectangle([20, 20, 236, 236], radius=54, fill=(28, 36, 54, 255)); d.ellipse([54, 72, 118, 136], fill=(255, 255, 255, 255)); d.ellipse([92, 48, 174, 130], fill=(255, 255, 255, 255)); d.ellipse([146, 76, 206, 136], fill=(255, 255, 255, 255)); d.rectangle([82, 96, 178, 136], fill=(255, 255, 255, 255)); [d.line([(cx - math.cos(math.radians(a))*16, cy - math.sin(math.radians(a))*16), (cx + math.cos(math.radians(a))*16, cy + math.sin(math.radians(a))*16)], fill=(140, 215, 255, 255), width=5) for cx, cy in ((84, 166), (128, 192), (172, 166)) for a in (0, 60, 120)]; img.save('icon.ico', format='ICO', bitmap_format='bmp', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
       - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnowWin11 macsnow_win11.py
       - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnowWin11-Lite macsnow_win11_lite.py
       - run: python -m PyInstaller --onefile --noconsole --icon=icon.ico --name MacSnow-Mama macsnow_mama.py
@@ -26,3 +26,4 @@ jobs:
             dist/MacSnowWin11.exe
             dist/MacSnowWin11-Lite.exe
             dist/MacSnow-Mama.exe
+
